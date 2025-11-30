@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB Key Generator</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f4f4f4; }
+        h2 { text-align: center; }
+        .card { background: white; padding: 20px; max-width: 800px; margin: 0 auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .row { display: flex; border-bottom: 1px solid #ddd; padding: 10px 0; align-items: center; }
+        .month { width: 150px; font-weight: bold; }
+        .key { flex: 1; word-break: break-all; background: #eee; padding: 5px; font-size: 12px; color: #333; }
+        .copy-btn { margin-left: 10px; padding: 5px 10px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        .copy-btn:active { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>🔑 Subscription Keys Generator</h2>
+        <p style="text-align:center">इस लिस्ट से कोड कॉपी करके <b>key.txt</b> फाइल में पेस्ट करें और USB में डालें।</p>
+        <div id="list"></div>
+    </div>
+
+    <script>
+        // यह वही SECRET SALT है जो आपकी Main App में है। इसे न बदलें।
+        const SECRET_SALT = "MY_BAR_APP_SECRET_2024"; 
+        const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+        const startYear = 2024;
+        const endYear = 2030; // कब तक के पासवर्ड चाहिए
+        
+        let container = document.getElementById('list');
+
+        for (let year = startYear; year <= endYear; year++) {
+            for (let m = 0; m < 12; m++) {
+                
+                // Skip past months of 2024
+                if(year === 2024 && m < 9) continue; // October (9) se shuru karega
+
+                let monthName = months[m];
+                let rawString = `${monthName}-${year}-${SECRET_SALT}`;
+                let key = btoa(rawString); // Generate Encrypted Key
+
+                let div = document.createElement('div');
+                div.className = 'row';
+                div.innerHTML = `
+                    <div class="month">${monthName} ${year}</div>
+                    <div class="key" id="key-${year}-${m}">${key}</div>
+                    <button class="copy-btn" onclick="copyText('key-${year}-${m}')">Copy</button>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function copyText(elementId) {
+            let text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Key Copied! अब इसे text file में पेस्ट करें।");
+            });
+        }
+    </script>
+</body>
+</html>

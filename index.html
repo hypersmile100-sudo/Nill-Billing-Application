@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Stock Manager - Fully Editable</title>
+    <style>
+        :root {
+            --bg-color: #2c3e50;
+            --paper-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- CONTROLS SECTION --- */
+        .app-controls {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 210mm;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-save { background: #27ae60; }
+        .btn-load { background: #2980b9; }
+        .btn-print { background: #f39c12; color: black; }
+        .btn-reset { background: #c0392b; }
+
+        /* --- A4 PAPER LAYOUT --- */
+        .sheet {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 10mm;
+            box-shadow: var(--paper-shadow);
+            position: relative;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid black;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        
+        /* Making standard text editable smoothly */
+        [contenteditable="true"]:focus {
+            outline: 2px solid #3498db;
+            background: #e8f6f3;
+        }
+
+        /* --- TABLE STYLING --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid black;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 0;
+            height: 24px; /* Row height */
+            position: relative;
+        }
+
+        th {
+            background: #ecf0f1;
+            padding: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        /* First Column (Brand Names) */
+        td:first-child, th:first-child {
+            width: 35%;
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        /* INPUTS (The Editable Cells) */
+        input.cell-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 12px;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        /* Alignment for Brand Column Input */
+        td:first-child input.cell-input {
+            text-align: left;
+            font-weight: bold;
+            padding-left: 5px;
+        }
+
+        /* SECTION DIVIDERS (Black Headers) */
+        .section-row th {
+            background: #bdc3c7;
+            border-top: 3px solid black; /* Thick divider */
+            height: 30px;
+            color: #000;
+        }
+
+        /* --- LOCK SCREEN --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .lock-box {
+            background: #222;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #555;
+            width: 360px;
+            text-align: center;
+        }
+        .pass-input {
+            width: 100%; padding: 10px; margin: 10px 0;
+            background: #333; color: white; border: 1px solid #555;
+        }
+
+        /* --- PRINT MODE --- */
+        @media print {
+            body { background: white; padding: 0; margin: 0; }
+            .app-controls, #lock-screen { display: none !important; }
+            .sheet { width: 100%; box-shadow: none; padding: 5mm; margin: 0; }
+            /* Hide placeholder outlines */
+            [contenteditable="true"]:focus { outline: none; background: transparent; }
+        }
+        
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            .sheet { width: 100%; transform: scale(1); padding: 5px; }
+            input.cell-input { font-size: 10px; }
+            th { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN OVERLAY -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h2>🔒 System Locked</h2>
+            <p id="cycle-display" style="color:#f39c12; font-size:12px;"></p>
+            <hr style="border-color:#444; margin: 15px 0;">
+
+            <!-- USB Option -->
+            <label style="display:block; margin-bottom:5px; text-align:left;">Option 1: USB Drive</label>
+            <button class="btn btn-load" style="width:100%" onclick="document.getElementById('usbInput').click()">📂 Insert USB Key</button>
+            <input type="file" id="usbInput" style="display:none" accept=".txt">
+            
+            <p style="margin:10px 0;">OR</p>
+
+            <!-- Manual Option -->
+            <label style="display:block; margin-bottom:5px; text-align:left;">Option 2: Manual Password</label>
+            <input type="password" id="manualKey" class="pass-input" placeholder="Enter Monthly Key...">
+            <button class="btn btn-save" style="width:100%" onclick="checkManual()">Unlock</button>
+
+            <p id="status-msg" style="color: #e74c3c; height: 20px; margin-top:10px; font-size:13px;"></p>
+        </div>
+    </div>
+
+    <!-- APP CONTROLS -->
+    <div class="app-controls">
+        <button class="btn btn-save" onclick="exportData()">💾 Save / Export</button>
+        <button class="btn btn-load" onclick="document.getElementById('importInput').click()">📂 Import Data</button>
+        <button class="btn btn-print" onclick="window.print()">🖨️ Print A4</button>
+        <button class="btn btn-reset" onclick="if(confirm('Reset table to default?')) generateTable()">❌ Reset All</button>
+        <input type="file" id="importInput" style="display:none" onchange="importData(this)">
+    </div>
+
+    <!-- MAIN A4 SHEET -->
+    <div class="sheet">
+        <!-- Fully Editable Header -->
+        <div class="header-container">
+            <div contenteditable="true">नील बार एण्ड रेस्टोरेंट</div>
+            <div contenteditable="true">|| जय योगेश्वर ||</div>
+            <div>दिनांक: <span contenteditable="true" style="border-bottom:1px solid black; min-width:80px; display:inline-block;">&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+        </div>
+
+        <table id="stockTable">
+            <!-- JS Generates Rows Here -->
+        </table>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION & LAYOUT ---
+        // Commands: "HEADER_X" for sections, "" for empty gap lines
+        const initialLayout = [
+            "HEADER_WHISKY",
+            "IB",
+            "", // Gap
+            "RS",
+            "", // Gap
+            "OCB", "MDW", "Blender P", "R.C", "WFV", "MMA", "MMV", "MMO", "OC", "OMR", 
+            "MDR", "B-7", "R.S. BARL", "Barcardi", "Antiquity", "Sign. R", "Smirnoff", 
+            "R.S. Green", "Blackdog. C", "VAT 69", "Oksmith", "R.S. Dark", "Blackdog. G", 
+            "GM Melon", "Iconic", "Oken. G", "GM. Canberry", "Black & White", 
+            "After Dark Blue", "Absolute", "Ballentine", "Sing. Premium", "Red Lable", 
+            "Bacardi C", "The Glenwalk", "White Miss .C", "100 Piper", "Teachers", "Romano",
+            
+            // 6 Lines Gap (As requested)
+            "", "", "", "", "", "",
+
+            "HEADER_BEER",
+            "KFS", "K10000", "Tuber", "Calsberg", "Calsberg .R", "H 5000", "Budwiser .M", 
+            "KJR", "Budwiser .P", "Caisberg .S", "Tuber .C", "Strom", "Seven .R",
+
+            "HEADER_WINE",
+            "Amora Wine", "Ziva Red", "Ziva Rose", "Port Wine", "Sula .S Wine", 
+            "Breezzer .C", "Breezzer .B", "Belotti",
+            "", "", "", "" // Bottom filler
+        ];
+
+        const SECRET = "MY_BAR_APP_SECRET_2024";
+        let validKey = "";
+
+        window.onload = function() {
+            initSecurity();
+            generateTable();
+        };
+
+        // --- 2. TABLE GENERATION ---
+        function generateTable() {
+            const table = document.getElementById('stockTable');
+            table.innerHTML = "";
+
+            initialLayout.forEach(item => {
+                let tr = document.createElement('tr');
+
+                if (item === "HEADER_WHISKY") {
+                    tr.className = "section-row";
+                    tr.innerHTML = `
+                        <th contenteditable="true">Brand (Whisky/Rum)</th>
+                        <th contenteditable="true">2000</th>
+                        <th contenteditable="true">1000</th>
+                        <th contenteditable="true">750</th>
+                        <th contenteditable="true">375</th>
+                        <th contenteditable="true">180</th>
+                        <th contenteditable="true">90</th>
+                        <th contenteditable="true">Total</th>
+                    `;
+                } 
+                else if (item === "HEADER_BEER") {
+                    tr.className = "section-row";
+                    tr.innerHTML = `
+                        <th contenteditable="true">Brand (Beer)</th>
+                        <th contenteditable="true">650</th>
+                        <th contenteditable="true">500</th>
+                        <th contenteditable="true">330</th>
+                        <th contenteditable="true">275</th>
+                        <th contenteditable="true">180</th>
+                        <th contenteditable="true">90</th>
+                        <th contenteditable="true">Total</th>
+                    `;
+                }
+                else if (item === "HEADER_WINE") {
+                    tr.className = "section-row";
+                    tr.innerHTML = `
+                        <th contenteditable="true">Brand (Wine)</th>
+                        <th contenteditable="true">750</th>
+                        <th contenteditable="true">375</th>
+                        <th contenteditable="true">275</th>
+                        <th contenteditable="true">180</th>
+                        <th contenteditable="true">90</th>
+                        <th contenteditable="true">-</th>
+                        <th contenteditable="true">Total</th>
+                    `;
+                }
+                else {
+                    // Data Row (Everything uses Input for easy tabbing and saving)
+                    // item = Brand Name (or empty string)
+                    tr.innerHTML = `
+                        <td><input class="cell-input" type="text" value="${item}"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                        <td><input class="cell-input" type="text"></td>
+                    `;
+                }
+                table.appendChild(tr);
+            });
+        }
+
+        // --- 3. IMPORT / EXPORT SYSTEM (Saves Names & Numbers) ---
+        function exportData() {
+            let data = [];
+            // Capture all inputs (Brand Names AND Numbers)
+            let inputs = document.querySelectorAll('.cell-input');
+            inputs.forEach(input => {
+                data.push(input.value);
+            });
+
+            let jsonString = JSON.stringify(data);
+            let blob = new Blob([jsonString], {type: "application/json"});
+            let url = URL.createObjectURL(blob);
+            
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = "Bar_Stock_" + new Date().toISOString().split('T')[0] + ".json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function importData(inputElement) {
+            let file = inputElement.files[0];
+            if (!file) return;
+
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    let data = JSON.parse(e.target.result);
+                    let inputs = document.querySelectorAll('.cell-input');
+
+                    // Fill inputs back
+                    inputs.forEach((input, index) => {
+                        if (data[index] !== undefined) {
+                            input.value = data[index];
+                        }
+                    });
+                    alert("✅ Data Imported Successfully!");
+                } catch (err) {
+                    alert("❌ Error: Invalid File format.");
+                }
+            };
+            reader.readAsText(file);
+            inputElement.value = ''; // Reset file picker
+        }
+
+
+        // --- 4. SECURITY SYSTEM (5 Year Loop + Manual/USB) ---
+        function initSecurity() {
+            const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const d = new Date();
+            const currYear = d.getFullYear();
+            const currMonth = months[d.getMonth()];
+
+            // 5 Year Cycle Logic
+            const baseYear = 2024;
+            const cycleYear = baseYear + ((currYear - baseYear) % 5);
+            
+            document.getElementById('cycle-display').innerText = `Month: ${currMonth} | License Year: ${cycleYear}`;
+
+            // Generate Expected Key
+            const raw = `${currMonth}-${cycleYear}-${SECRET}`;
+            validKey = btoa(raw);
+
+            // USB Reader
+            document.getElementById('usbInput').addEventListener('change', function() {
+                let f = this.files[0];
+                if(f) {
+                    let r = new FileReader();
+                    r.onload = (e) => validate(e.target.result.trim());
+                    r.readAsText(f);
+                }
+            });
+        }
+
+        function checkManual() {
+            let val = document.getElementById('manualKey').value.trim();
+            validate(val);
+        }
+
+        function validate(key) {
+            if(key === validKey) {
+                document.getElementById('lock-screen').style.display = 'none';
+            } else {
+                let msg = document.getElementById('status-msg');
+                msg.innerText = "❌ Invalid Password. Check Month/Year.";
+                // Shake effect
+                let box = document.querySelector('.lock-box');
+                box.style.transform = "translateX(10px)";
+                setTimeout(() => box.style.transform = "translateX(0)", 100);
+            }
+        }
+    </script>
+</body>
+</html>
