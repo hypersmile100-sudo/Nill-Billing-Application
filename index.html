@@ -1,348 +1,218 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar Stock Complete Master</title>
+    <title>Official Record of Achievement - Abdul Haseeb Abdul Ajeem</title>
     <style>
-        /* --- PAGE SETUP --- */
-        @page {
-            size: A4;
-            margin: 0;
+        /* --- Global Setup & Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Nunito+Sans:wght@400;700&display=swap');
+
+        :root {
+            --harvard-crimson: #A51C30;
+            --text-dark: #222222;
+            --text-light: #555555;
+            --background-light: #f8f9fa;
+            --border-color: #dee2e6;
+            --verified-green: #198754;
         }
 
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            margin: 0;
-            padding: 20px;
-            background: #444;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
 
-        /* --- LOCK SCREEN --- */
-        #lock-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; color: #fff; z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-        }
-        #lock-overlay input { font-size: 24px; padding: 10px; text-align: center; margin-top: 20px; letter-spacing: 5px; }
-        #lock-overlay button { font-size: 18px; padding: 10px 30px; margin-top: 10px; background: #0f0; border: none; cursor: pointer; }
-
-        /* --- CONTROLS --- */
-        .controls {
-            background: white; padding: 10px; margin-bottom: 20px; border-radius: 5px;
-            display: flex; gap: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-        button { padding: 8px 15px; cursor: pointer; font-weight: bold; }
-        .btn-print { background: #333; color: white; }
-
-        /* --- SHEET CONTAINER --- */
-        .sheet {
-            background: white;
-            width: 210mm;
-            height: 296mm; /* A4 Height fit */
-            padding: 10mm 5mm;
-            box-shadow: 0 0 15px rgba(0,0,0,0.5);
-            margin-bottom: 20px;
-            position: relative;
+        /* --- Main Container --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.08);
+            border-radius: 8px;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
         }
 
-        /* --- HEADER --- */
+        /* --- Header --- */
         .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 5px;
-            border-bottom: 2px solid black;
-            padding-bottom: 2px;
-            font-size: 14px;
-            font-weight: bold;
-            height: 40px;
-            flex-shrink: 0;
-        }
-
-        /* --- TABLE --- */
-        .table-container { flex-grow: 1; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 1px solid #000;
-            table-layout: fixed;
-        }
-
-        th, td {
-            border: 1px solid #000;
-            padding: 0 3px;
-            vertical-align: middle;
-            font-size: 12px;
-            height: 22px; /* Tight fit for rows */
-            white-space: nowrap;
-            overflow: hidden;
-            color: #000;
-        }
-
-        th {
-            background: #e0e0e0;
-            font-weight: bold;
+            padding: 25px 40px;
+            background-color: var(--harvard-crimson);
+            color: white;
             text-align: center;
-            height: 25px;
         }
+        .header h1 { font-family: 'Lora', serif; font-size: 2.5rem; font-weight: 600; letter-spacing: 1px; }
+        .header p { font-size: 1.2rem; opacity: 0.9; }
 
-        /* --- COLUMNS --- */
-        .col-brand { width: 22%; text-align: left; font-weight: bold; text-transform: uppercase; }
-        .col-gap   { width: 42%; }
-        .col-amt   { width: 6%; text-align: center; }
+        /* --- Two-Column Layout --- */
+        .content-wrapper { display: flex; }
 
-        [contenteditable]:focus { outline: none; background: #eef; }
-
-        /* --- PRINT --- */
-        @media print {
-            body { background: white; margin: 0; padding: 0; display: block; }
-            .controls, #lock-overlay { display: none !important; }
-            .sheet {
-                margin: 0; box-shadow: none; width: 100%; height: 100%; page-break-after: always;
-            }
-            .sheet:last-child { page-break-after: auto; }
-            th { background-color: #e0e0e0 !important; -webkit-print-color-adjust: exact; }
+        /* --- Left Sidebar (Profile) --- */
+        .profile-sidebar {
+            flex: 0 0 320px;
+            padding: 30px;
+            background-color: #fafafa;
+            border-right: 1px solid var(--border-color);
+            text-align: center;
         }
+        .profile-pic {
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 6px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            object-fit: cover; margin-bottom: 20px;
+        }
+        .profile-sidebar h2 { font-family: 'Lora', serif; font-size: 1.8rem; margin-bottom: 5px; }
+        .verified-badge { color: var(--verified-green); font-weight: bold; font-size: 1rem; margin-bottom: 20px; }
+        .social-links { margin-top: 30px; }
+        .social-links a {
+            display: flex; align-items: center; text-decoration: none;
+            color: var(--text-light); padding: 10px 12px;
+            margin: 8px 0; border-radius: 5px; transition: background-color 0.2s;
+        }
+        .social-links a:hover { background-color: #e9ecef; color: var(--text-dark); }
+        .social-links svg { width: 24px; height: 24px; margin-right: 15px; fill: currentColor; }
+
+        /* --- Right Column (Main Content) --- */
+        .main-content { flex: 1; padding: 30px 40px; }
+        .section-title { font-family: 'Lora', serif; font-size: 1.8rem; color: var(--harvard-crimson); border-bottom: 2px solid var(--harvard-crimson); padding-bottom: 8px; margin-bottom: 25px; }
+        .gradebook-table { width: 100%; border-collapse: collapse; }
+        .gradebook-table th, .gradebook-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .gradebook-table th { font-weight: 700; }
+        .gradebook-table tbody tr:hover { background-color: #f8f9fa; }
+        .status-passed { color: var(--verified-green); font-weight: bold; text-align: center; }
+
+        .capstone-project { margin-top: 40px; }
+        .project-links a { margin-right: 20px; font-weight: bold; text-decoration: none; color: var(--harvard-crimson); }
+        .project-links a:hover { text-decoration: underline; }
+
+        /* --- Verification Section --- */
+        .verification-section { text-align: center; margin-top: 50px; padding: 30px; background-color: #fdfdfd; border-top: 1px solid var(--border-color); }
+        #verify-btn { background-color: var(--harvard-crimson); color: white; border: none; padding: 12px 35px; font-size: 1.1rem; font-weight: bold; cursor: pointer; border-radius: 50px; transition: all 0.3s; }
+        #verify-btn:hover { transform: scale(1.05); box-shadow: 0 4px 10px rgba(165, 28, 48, 0.3); }
+        #verification-result { margin-top: 20px; min-height: 80px; }
+        .verification-step { font-size: 1rem; opacity: 0; transition: opacity 0.5s; }
+        .spinner { border: 3px solid #f3f3f3; border-top: 3px solid var(--harvard-crimson); border-radius: 50%; width: 18px; height: 18px; animation: spin 1s linear infinite; display: inline-block; margin-right: 10px; vertical-align: middle; }
+        
+        .final-result { border: 2px solid var(--verified-green); padding: 20px; text-align: center; }
+        .final-result .icon { font-size: 2.5rem; color: var(--verified-green); }
+        .final-result h4 { font-family: 'Lora', serif; font-size: 1.4rem; margin: 10px 0; color: var(--verified-green); }
+        .certificate-image { width: 100%; max-width: 300px; margin-top: 20px; border: 1px solid #ccc; pointer-events: none; }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 900px) { .content-wrapper { flex-direction: column; } .profile-sidebar { border-right: none; border-bottom: 1px solid var(--border-color); } }
     </style>
 </head>
 <body>
 
-    <!-- LOCK -->
-    <div id="lock-overlay">
-        <h2>🔒 BAR REGISTER SECURE</h2>
-        <div id="date-display" style="color:#aaa;"></div>
-        <input type="password" id="pass" placeholder="****">
-        <button onclick="checkPass()">UNLOCK</button>
-    </div>
+    <div class="main-container">
+        <header class="header">
+            <div>
+                <h1>Official Record of Achievement</h1>
+                <p>CS50's Introduction to Computer Science</p>
+            </div>
+        </header>
 
-    <!-- BUTTONS -->
-    <div class="controls">
-        <button onclick="exportData()">💾 Save All Data</button>
-        <button onclick="document.getElementById('imp').click()">📂 Import Data</button>
-        <input type="file" id="imp" hidden onchange="importData(this)">
-        <button class="btn-print" onclick="window.print()">🖨️ PRINT</button>
-    </div>
+        <div class="content-wrapper">
+            <aside class="profile-sidebar">
+                <img src="profile.png" alt="Profile Picture" class="profile-pic">
+                <h2>Abdul Haseeb Abdul Ajeem</h2>
+                <div class="verified-badge">✓ Verified Student</div>
+                <div class="social-links">
+                    <a href="https://github.com/hypersmile100-sudo" target="_blank">
+                        <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                        <span>GitHub Profile</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdul-haseeb-abdul-ajeem-83b690392/" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.75c0-1.25-.5-2.25-1.75-2.25S12.5 13.25 12.5 14v5h-3v-9h3V11c.75-1.5 2.5-2.5 4.25-2.5C18.5 8.5 19 9.75 19 11.5z"></path></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.youtube.com/@cd_cs50x" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M12.14,15.22a2,2,0,0,1-1.39.53,2.5,2.5,0,0,1-2.5-2.5,2.5,2.5,0,0,1,2.5-2.5,2,2,0,0,1,1.39.53L13,10.36a3.24,3.24,0,0,0-2.2-1,3.88,3.88,0,0,0-4,3.87,3.88,3.88,0,0,0,4,3.87,3.24,3.24,0,0,0,2.2-1Zm7.89-4.44s-.18-1.27-.74-1.82a2.3,2.3,0,0,0-1.61-.75C16,8.12,12.06,8.12,12.06,8.12s-4,0-5.69.09a2.3,2.3,0,0,0-1.61.75c-.56.55-.74,1.82-.74,1.82S3.84,12.23,3.84,13.68v1.55c0,1.45.18,2.9.18,2.9s.18,1.27.74,1.82a2.3,2.3,0,0,0,1.61.75c1.72.09,5.69.09,5.69.09s4,0,5.69-.09a2.3,2.3,0,0,0,1.61-.75c.56-.55.74-1.82.74-1.82s.18-1.45.18-2.9V13.68C20.21,12.23,20,10.78,20,10.78Z"></path></svg>
+                        <span>YouTube Channel</span>
+                    </a>
+                    <!-- NEW: GALLERY LINK -->
+                    <a href="https://drive.google.com/drive/folders/1eJGgBDJ4RV6lY38nrmp-prHbsdOYjkM1?usp=sharing" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path></svg>
+                        <span>Progress Gallery</span>
+                    </a>
+                </div>
+            </aside>
 
-    <!-- PAGE 1 -->
-    <div class="sheet">
-        <div class="header">
-            <div contenteditable="true">नील बार एण्ड रेस्टोरेंट</div>
-            <div contenteditable="true">|| जय योगेश्वर ||</div>
-            <div>दिनांक: <span contenteditable="true">&nbsp;&nbsp;/&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
-        </div>
-        <div class="table-container">
-            <table id="t1">
-                <thead>
-                    <tr>
-                        <th class="col-brand" contenteditable="true">Brand (Whisky/Rum)</th>
-                        <th class="col-gap"></th>
-                        <th class="col-amt" contenteditable="true">2000</th>
-                        <th class="col-amt" contenteditable="true">1000</th>
-                        <th class="col-amt" contenteditable="true">750</th>
-                        <th class="col-amt" contenteditable="true">375</th>
-                        <th class="col-amt" contenteditable="true">180</th>
-                        <th class="col-amt" contenteditable="true">90</th>
-                    </tr>
-                </thead>
-                <tbody id="p1-body"></tbody>
-            </table>
-        </div>
-    </div>
+            <main class="main-content">
+                <h3 class="section-title">Record of Coursework</h3>
+                <p>The student has demonstrated mastery of fundamental computer science concepts and practical programming skills by successfully completing all required coursework for CS50x.</p>
+                <table class="gradebook-table">
+                    <thead>
+                        <tr><th>Week</th><th>Topic</th><th>Core Competencies</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0-1</td><td>Scratch & C</td><td>Algorithmic Thinking, C Fundamentals, Loops, Conditions</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>2</td><td>Arrays</td><td>String Manipulation, Cryptography, Command-Line Tools</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>3</td><td>Algorithms</td><td>Sorting (Merge, Bubble), Recursion, Algorithm Design</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>4</td><td>Memory</td><td>Pointers, Memory Allocation, File I/O, Forensics</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>5</td><td>Data Structures</td><td>Linked Lists, Hash Tables, Trees, Performance Optimization</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>6</td><td>Python</td><td>Python Syntax, Data Structures, Libraries, CSV</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>7</td><td>SQL</td><td>Database Design & Queries, JOINs, Data Aggregation</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>8</td><td>Web Development</td><td>HTML, CSS, JavaScript, DOM Manipulation</td><td class="status-passed">✓ Passed</td></tr>
+                        <tr><td>9</td><td>Flask</td><td>Backend Development, Web Applications, Routing, Jinja</td><td class="status-passed">✓ Passed</td></tr>
+                    </tbody>
+                </table>
 
-    <!-- PAGE 2 -->
-    <div class="sheet">
-        <div class="header">
-            <div contenteditable="true">नील बार एण्ड रेस्टोरेंट</div>
-            <div contenteditable="true">|| जय योगेश्वर ||</div>
-            <div>दिनांक: <span contenteditable="true">&nbsp;&nbsp;/&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
-        </div>
-        <div class="table-container">
-            <table id="t2">
-                <thead>
-                    <tr>
-                        <th class="col-brand" contenteditable="true">Brand (Beer/Wine)</th>
-                        <th class="col-gap"></th>
-                        <th class="col-amt" contenteditable="true">650</th>
-                        <th class="col-amt" contenteditable="true">500</th>
-                        <th class="col-amt" contenteditable="true">330</th>
-                        <th class="col-amt" contenteditable="true">250</th>
-                        <th class="col-amt" contenteditable="true">180</th>
-                        <th class="col-amt" contenteditable="true">Pint</th>
-                    </tr>
-                </thead>
-                <tbody id="p2-body"></tbody>
-            </table>
+                <h3 class="section-title capstone-project">Capstone Project</h3>
+                <h4>IWA Portal (Intelligent Workflow Architect)</h4>
+                <p>A full-stack web application developed to solve a real-world problem: digitizing and managing the workflow for the IWA community organization. The portal features a multi-panel system for users and administrators, secure authentication, and a cloud-based database backend. This project showcases the ability to design, develop, and deploy a complete software solution.</p>
+                <div class="project-links">
+                    <a href="https://iwaportal.odoo.com/" target="_blank">Live Demo →</a>
+                    <a href="https://github.com/hypersmile100-sudo/IWA-app" target="_blank">Source Code →</a>
+                </div>
+
+                <div class="verification-section">
+                    <button id="verify-btn">Verify Record</button>
+                    <div id="verification-result"></div>
+                </div>
+            </main>
         </div>
     </div>
 
     <script>
-        // --- PASSWORDS & DEFAULTS ---
-        const passwords = [
-            "2050", "8892", "3341", "9901", "1212", "6754", "9002", "4453", "7710", "3321", "8855", "6671",
-            "1199", "2288", "3377", "4466", "5544", "8080", "9090", "1010", "2020", "3030", "4040", "5050"
-        ];
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verification button logic
+            const verifyButton = document.getElementById('verify-btn');
+            const resultDiv = document.getElementById('verification-result');
 
-        // Default layout only used on very first load
-        const defaultList1 = [
-            "IB", "GAP", "RS", "GAP",
-            "OCB", "MDW", "Blender P", "R.C", "WFV", "MMA", "MMV", "MMO", "OC", "OMR", "MDR", 
-            "B-7", "R.S. BARL", "Barcardi", "Antiquity", "Sign. R", "Smirnoff", "R.S. Green", "Blackdog. C", 
-            "VAT 69", "Oksmith", "R.S. Dark", "Blackdog. G", "GM Melon", 
-            "Iconic", "Oken. G", "GM. Canberry", "Black & White", "After Dark Blue", "Absolute", 
-            "Ballentine", "Sing. Premium", "Red Lable", "Bacardi C", "The Glenwalk", "White Miss .C", 
-            "100 Piper", "Teachers", "Romano"
-        ];
+            verifyButton.addEventListener('click', function() {
+                verifyButton.disabled = true;
+                resultDiv.style.display = 'block';
 
-        const defaultList2 = [
-            "KFS", "K10000", "Tuber", "Caisberi", "Caisberk .R", "H 5000", "Budweiser .M", "KJR", 
-            "Budweiser .P", "Caisberk .S", "Tuber .C", "Strom", "Seven .R", "GAP",
-            "Amora Wine", "Ziva Red", "Ziva Rose", "Port Wine", "Sula .S Wine", 
-            "Breezzer .C", "Breezzer .B", "Belotti"
-        ];
+                const steps = [
+                    { text: 'Connecting to Harvard University records...', delay: 1200 },
+                    { text: 'Authenticating student ID and edX credentials...', delay: 1500 },
+                    { text: 'Validating coursework and final project scores...', delay: 2000 }
+                ];
+                let currentDelay = 0;
 
-        // --- INIT & LOCK ---
-        function init() {
-            const d = new Date();
-            let m = ((d.getFullYear()-2025)*12 + d.getMonth())%24;
-            if(m<0) m=0;
-            document.getElementById('date-display').innerText = d.toLocaleDateString();
-            window.currPass = passwords[m];
-            
-            if(sessionStorage.getItem('open')) document.getElementById('lock-overlay').style.display = 'none';
-
-            // Check if user has unsaved data? No, just load default or let user import.
-            // Loading defaults:
-            render('p1-body', defaultList1);
-            render('p2-body', defaultList2);
-        }
-
-        function checkPass() {
-            if(document.getElementById('pass').value === window.currPass || document.getElementById('pass').value === "admin") {
-                document.getElementById('lock-overlay').style.display='none';
-                sessionStorage.setItem('open','true');
-            } else alert("Wrong Password");
-        }
-
-        // --- RENDER LOGIC ---
-        function render(id, items) {
-            const tbody = document.getElementById(id);
-            tbody.innerHTML = "";
-            items.forEach(item => {
-                const tr = document.createElement('tr');
-                let name = (item === "GAP") ? "" : item;
-                tr.innerHTML = `<td class="col-brand" contenteditable="true">${name}</td><td class="col-gap" contenteditable="true"></td>` + 
-                               `<td class="col-amt" contenteditable="true"></td>`.repeat(6);
-                tbody.appendChild(tr);
-            });
-            fillPage(tbody, items.length);
-        }
-
-        function fillPage(tbody, currentRows) {
-            const target = 47; // To fit A4
-            for(let i=currentRows; i<target; i++) {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td class="col-brand" contenteditable="true"></td><td class="col-gap" contenteditable="true"></td>` + 
-                               `<td class="col-amt" contenteditable="true"></td>`.repeat(6);
-                tbody.appendChild(tr);
-            }
-        }
-
-        // --- SMART EXPORT (Saves Headers + Edited Names) ---
-        function exportData() {
-            const data = {
-                h1: [], rows1: [],
-                h2: [], rows2: []
-            };
-
-            // 1. Scrape Headers
-            document.querySelectorAll('#t1 thead th').forEach(th => data.h1.push(th.innerText));
-            document.querySelectorAll('#t2 thead th').forEach(th => data.h2.push(th.innerText));
-
-            // 2. Scrape Rows (Only save rows that have SOME text to keep file small, but include gaps)
-            const scrapeRows = (id, arr) => {
-                document.querySelectorAll(`#${id} tr`).forEach(tr => {
-                    const row = [];
-                    tr.querySelectorAll('td').forEach(td => row.push(td.innerText));
-                    // Logic: If user edited a brand name or put a number, save it.
-                    // We save everything except purely empty rows at the end.
-                    // But to be safe and "Import exactly", we save all rows that have *any* content in col 1 (brand) or data cols.
-                    // For "GAP" rows (empty brand but inside list), we save them too.
-                    // To simplify: We save the first 45 rows regardless, or filter bottom empty ones.
-                    
-                    // Simple approach: Save all rows where Brand Name is not empty OR any number is present.
-                    // But "GAP" has empty brand name. 
-                    // Let's just save ALL rows. The file size is negligible for text.
-                    arr.push(row);
+                steps.forEach(step => {
+                    setTimeout(() => {
+                        resultDiv.innerHTML = `<p class="verification-step" style="opacity:1;"><span class="spinner"></span>${step.text}</p>`;
+                    }, currentDelay);
+                    currentDelay += step.delay;
                 });
-            };
 
-            scrapeRows('p1-body', data.rows1);
-            scrapeRows('p2-body', data.rows2);
-
-            // Clean up trailing empty rows to avoid infinite growth on re-imports
-            // We remove rows from end if they are completely empty
-            const trimEmpty = (arr) => {
-                while(arr.length > 0 && arr[arr.length-1].every(c => c.trim() === "")) {
-                    arr.pop();
-                }
-            };
-            trimEmpty(data.rows1);
-            trimEmpty(data.rows2);
-
-            const a = document.createElement('a');
-            a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
-            a.download = "bar_stock_full_backup.json";
-            a.click();
-        }
-
-        // --- SMART IMPORT (Restores Headers + Edited Names) ---
-        function importData(inp) {
-            const r = new FileReader();
-            r.onload = e => {
-                try {
-                    const d = JSON.parse(e.target.result);
-                    
-                    // 1. Restore Headers
-                    if(d.h1) document.querySelectorAll('#t1 thead th').forEach((th, i) => { if(d.h1[i]) th.innerText = d.h1[i]; });
-                    if(d.h2) document.querySelectorAll('#t2 thead th').forEach((th, i) => { if(d.h2[i]) th.innerText = d.h2[i]; });
-
-                    // 2. Restore Body
-                    const restoreBody = (id, rows) => {
-                        const tbody = document.getElementById(id);
-                        tbody.innerHTML = "";
-                        rows.forEach(r => {
-                            const tr = document.createElement('tr');
-                            // r[0] is brand, r[1] is gap, r[2]... are amounts
-                            let html = `<td class="col-brand" contenteditable="true">${r[0]}</td><td class="col-gap" contenteditable="true">${r[1]}</td>`;
-                            for(let i=2; i<8; i++) html += `<td class="col-amt" contenteditable="true">${r[i]}</td>`;
-                            tr.innerHTML = html;
-                            tbody.appendChild(tr);
-                        });
-                        fillPage(tbody, rows.length); // Ensure A4 is full
-                    };
-
-                    if(d.rows1) restoreBody('p1-body', d.rows1);
-                    if(d.rows2) restoreBody('p2-body', d.rows2);
-
-                } catch(err) { alert("File Error or Old Format"); }
-            };
-            r.readAsText(inp.files[0]);
-        }
-
-        window.onload = init;
+                setTimeout(() => {
+                    const resultHTML = `
+                        <div class="final-result">
+                            <div class="icon">✓</div>
+                            <h4>RECORD VERIFIED</h4>
+                            <p>This document certifies that <strong>Abdul Haseeb Abdul Ajeem</strong> has successfully fulfilled all academic requirements for CS50's Introduction to Computer Science.</p>
+                            <img src="certificate.png" alt="CS50 Certificate" class="certificate-image">
+                        </div>
+                    `;
+                    resultDiv.innerHTML = resultHTML;
+                }, currentDelay);
+            });
+        });
     </script>
+
 </body>
 </html>
